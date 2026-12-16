@@ -365,6 +365,10 @@ else ifeq ($(platform), emscripten)
    TARGET := $(TARGET_NAME)_libretro_$(platform).bc
    STATIC_LINKING=1
    STATIC_LINKING_LINK=1
+   ifneq ($(pthread),0)
+     CFLAGS += -pthread
+     CXXFLAGS += -pthread
+   endif
 
 # Windows MSVC 2003 Xbox 1
 else ifeq ($(platform), xbox1_msvc2003)
